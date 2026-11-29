@@ -476,6 +476,147 @@ button {
   color: white;
 }
 
+/* FLASHCARDS */
+
+.flashcard-form {
+  margin-bottom: 25px;
+}
+
+.flashcard-form textarea {
+  min-height: 110px;
+  line-height: 1.7;
+}
+
+.flashcard-form button {
+  grid-column: 1 / -1;
+}
+
+.flashcard-study-area {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.flashcard-display {
+  width: 100%;
+  min-height: 260px;
+  padding: 30px;
+  border: 1px solid #dedbff;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f3f1ff, #ffffff);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.flashcard-display:hover {
+  border-color: var(--primary);
+  box-shadow: 0 8px 25px rgba(98, 88, 232, 0.09);
+}
+
+.flashcard-small-label {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.flashcard-face {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  font-size: clamp(20px, 3vw, 29px);
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.flashcard-hint {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flashcard-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.flashcard-controls button,
+.flashcard-list-item button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.flashcard-controls button:hover,
+.flashcard-list-item button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+#flashcardPosition {
+  min-width: 55px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+#flashcardsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.flashcard-list-item {
+  min-width: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+
+.flashcard-list-item h3 {
+  margin: 0 0 9px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.flashcard-list-item p {
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.flashcard-list-item .flashcard-subject {
+  display: inline-block;
+  color: var(--primary);
+  background: var(--primary-light);
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.flashcard-list-item button {
+  margin: 8px 6px 0 0;
+}
+
 /* HOMEWORK FILTERS */
 
 .homework-controls {
@@ -757,18 +898,21 @@ button {
   .form-card,
   .exam-form,
   .subject-form,
-  .notes-form {
+  .notes-form,
+  .flashcard-form {
     grid-template-columns: 1fr;
   }
 
   .form-card textarea,
   .subject-form input,
   .notes-form textarea,
-  .notes-form button {
+  .notes-form button,
+  .flashcard-form button {
     grid-column: auto;
   }
 
-  #notesList {
+  #notesList,
+  #flashcardsList {
     grid-template-columns: 1fr;
   }
 
@@ -792,6 +936,19 @@ button {
 
   .calendar-toolbar {
     flex-wrap: wrap;
+  }
+
+  .flashcard-study-area {
+    padding: 15px;
+  }
+
+  .flashcard-display {
+    min-height: 220px;
+    padding: 20px;
+  }
+
+  .flashcard-controls {
+    gap: 8px;
   }
 }
 
