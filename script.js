@@ -1,6 +1,6 @@
 
 // =====================================
-// LERNIVO - COMPLETE JAVASCRIPT
+// Zyleniq - COMPLETE JAVASCRIPT
 // =====================================
 
 // DATA
