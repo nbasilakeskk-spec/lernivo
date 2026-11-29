@@ -10,6 +10,7 @@
 let homework = JSON.parse(localStorage.getItem('homework')) || [];
 let exams = JSON.parse(localStorage.getItem('exams')) || [];
 let notes = JSON.parse(localStorage.getItem('notes')) || [];
+let flashcards = JSON.parse(localStorage.getItem('flashcards')) || [];
 
 const defaultSubjects = [
   'Mathematics', 'English', 'Greek', 'History', 'Physics',
@@ -41,6 +42,12 @@ notes.forEach(note => {
   if (!note.createdAt) note.createdAt = new Date().toISOString();
 });
 
+// Give older flashcards IDs and dates if needed
+flashcards.forEach(card => {
+  if (!card.id) card.id = Date.now() + Math.random();
+  if (!card.createdAt) card.createdAt = new Date().toISOString();
+});
+
 let calendarDate = new Date();
 calendarDate.setHours(0, 0, 0, 0);
 calendarDate.setDate(1);
@@ -48,6 +55,10 @@ calendarDate.setDate(1);
 let calendarMode = 'month';
 let selectedDate = getDateString(new Date());
 let editingNoteId = null;
+
+// Flashcard study state
+let currentFlashcardIndex = 0;
+let flashcardIsFlipped = false;
 
 // =====================================
 // DATE HELPERS
@@ -121,7 +132,7 @@ function addSubject() {
 }
 
 function deleteSubject(name) {
-  if (!confirm('Delete this subject? Existing assignments, exams and notes will remain.')) {
+  if (!confirm('Delete this subject? Existing assignments, exams, notes and flashcards will remain.')) {
     return;
   }
 
@@ -180,6 +191,7 @@ function updateSubjects() {
   document.getElementById('subjectCount').textContent = subjects.length;
 
   populateNoteSubjectDropdown();
+  populateFlashcardSubjectDropdown();
 }
 
 // =====================================
@@ -664,6 +676,322 @@ function deleteNote(id) {
 
   updateNotes();
 }
+
+// =====================================
+// FLASHCARDS - SUBJECT DROPDOWN
+// =====================================
+
+function populateFlashcardSubjectDropdown() {
+  const dropdown = document.getElementById('flashcardSubject');
+
+  if (!dropdown) return;
+
+  const previousValue = dropdown.value;
+
+  dropdown.innerHTML = '';
+
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = 'Select a subject';
+  dropdown.appendChild(placeholder);
+
+  subjects.forEach(subject => {
+    const option = document.createElement('option');
+    option.value = subject;
+    option.textContent = subject;
+    dropdown.appendChild(option);
+  });
+
+  if (subjects.includes(previousValue)) {
+    dropdown.value = previousValue;
+  }
+}
+
+// =====================================
+// FLASHCARDS - ADD
+// =====================================
+
+function addFlashcard() {
+  const question = document
+    .getElementById('flashcardQuestion')
+    .value.trim();
+
+  const answer = document
+    .getElementById('flashcardAnswer')
+    .value.trim();
+
+  const subject = document
+    .getElementById('flashcardSubject')
+    .value;
+
+  if (!question || !answer || !subject) {
+    alert('Please complete the question, answer and subject.');
+    return;
+  }
+
+  if (!subjects.includes(subject)) {
+    alert('Please select an existing subject.');
+    return;
+  }
+
+  const card = {
+    id: Date.now() + Math.random(),
+    question,
+    answer,
+    subject,
+    createdAt: new Date().toISOString()
+  };
+
+  flashcards.push(card);
+
+  document.getElementById('flashcardQuestion').value = '';
+  document.getElementById('flashcardAnswer').value = '';
+  document.getElementById('flashcardSubject').value = '';
+
+  currentFlashcardIndex = flashcards.length - 1;
+  flashcardIsFlipped = false;
+
+  updateFlashcards();
+}
+
+// =====================================
+// FLASHCARDS - DISPLAY AND SAVE
+// =====================================
+
+function updateFlashcards() {
+  localStorage.setItem('flashcards', JSON.stringify(flashcards));
+
+  const list = document.getElementById('flashcardsList');
+
+  if (!list) return;
+
+  list.innerHTML = '';
+
+  if (flashcards.length === 0) {
+    list.textContent = 'No flashcards yet. Create your first one above!';
+  } else {
+    flashcards.forEach((card, index) => {
+      const item = document.createElement('div');
+      item.className = 'flashcard-list-item';
+
+      const question = document.createElement('h3');
+      question.textContent = card.question;
+
+      const subject = document.createElement('span');
+      subject.className = 'flashcard-subject';
+      subject.textContent = card.subject;
+
+      const answerPreview = document.createElement('p');
+      answerPreview.textContent =
+        card.answer.length > 110
+          ? card.answer.slice(0, 110) + '...'
+          : card.answer;
+
+      const studyButton = document.createElement('button');
+      studyButton.type = 'button';
+      studyButton.textContent = 'Study';
+      studyButton.onclick = () => studyFlashcard(index);
+
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.textContent = 'Delete';
+      deleteButton.onclick = () => deleteFlashcard(card.id);
+
+      item.append(
+        question,
+        subject,
+        answerPreview,
+        studyButton,
+        deleteButton
+      );
+
+      list.appendChild(item);
+    });
+  }
+
+  if (currentFlashcardIndex >= flashcards.length) {
+    currentFlashcardIndex = Math.max(0, flashcards.length - 1);
+  }
+
+  renderCurrentFlashcard();
+}
+
+// =====================================
+// FLASHCARDS - STUDY DISPLAY
+// =====================================
+
+function renderCurrentFlashcard() {
+  const face = document.getElementById('flashcardFace');
+  const label = document.getElementById('flashcardSideLabel');
+  const instruction = document.getElementById('flashcardInstruction');
+  const position = document.getElementById('flashcardPosition');
+  const display = document.getElementById('flashcardDisplay');
+  const flipButton = document.getElementById('flipFlashcard');
+
+  if (!face || !label || !instruction || !position || !display || !flipButton) {
+    return;
+  }
+
+  if (flashcards.length === 0) {
+    face.textContent = 'Your flashcards will appear here.';
+    label.textContent = 'QUESTION';
+    instruction.textContent = 'Create a card to start studying.';
+    position.textContent = '0 / 0';
+    flipButton.textContent = 'Reveal Answer';
+    display.classList.remove('flipped');
+    display.setAttribute('aria-pressed', 'false');
+    return;
+  }
+
+  const card = flashcards[currentFlashcardIndex];
+
+  if (!card) return;
+
+  if (flashcardIsFlipped) {
+    face.textContent = card.answer;
+    label.textContent = 'ANSWER';
+    instruction.textContent = 'Click the card or button to see the question again.';
+    flipButton.textContent = 'Show Question';
+  } else {
+    face.textContent = card.question;
+    label.textContent = 'QUESTION';
+    instruction.textContent = 'Click the card or Reveal Answer to check your answer.';
+    flipButton.textContent = 'Reveal Answer';
+  }
+
+  position.textContent =
+    (currentFlashcardIndex + 1) + ' / ' + flashcards.length;
+
+  display.classList.toggle('flipped', flashcardIsFlipped);
+  display.setAttribute(
+    'aria-pressed',
+    flashcardIsFlipped ? 'true' : 'false'
+  );
+
+  display.setAttribute(
+    'aria-label',
+    flashcardIsFlipped
+      ? 'Flashcard answer. Click to show the question.'
+      : 'Flashcard question. Click to reveal the answer.'
+  );
+}
+
+// =====================================
+// FLASHCARDS - FLIP
+// =====================================
+
+function flipFlashcard() {
+  if (flashcards.length === 0) return;
+
+  flashcardIsFlipped = !flashcardIsFlipped;
+  renderCurrentFlashcard();
+}
+
+// =====================================
+// FLASHCARDS - PREVIOUS / NEXT
+// =====================================
+
+function previousFlashcard() {
+  if (flashcards.length === 0) return;
+
+  currentFlashcardIndex =
+    (currentFlashcardIndex - 1 + flashcards.length) %
+    flashcards.length;
+
+  flashcardIsFlipped = false;
+  renderCurrentFlashcard();
+}
+
+function nextFlashcard() {
+  if (flashcards.length === 0) return;
+
+  currentFlashcardIndex =
+    (currentFlashcardIndex + 1) % flashcards.length;
+
+  flashcardIsFlipped = false;
+  renderCurrentFlashcard();
+}
+
+// =====================================
+// FLASHCARDS - STUDY SELECTED CARD
+// =====================================
+
+function studyFlashcard(index) {
+  if (index < 0 || index >= flashcards.length) return;
+
+  currentFlashcardIndex = index;
+  flashcardIsFlipped = false;
+
+  renderCurrentFlashcard();
+
+  document.getElementById('flashcardDisplay').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+// =====================================
+// FLASHCARDS - DELETE
+// =====================================
+
+function deleteFlashcard(id) {
+  if (!confirm('Are you sure you want to delete this flashcard?')) {
+    return;
+  }
+
+  const deletedIndex = flashcards.findIndex(card => card.id === id);
+
+  if (deletedIndex === -1) return;
+
+  flashcards = flashcards.filter(card => card.id !== id);
+
+  if (deletedIndex < currentFlashcardIndex) {
+    currentFlashcardIndex--;
+  }
+
+  if (currentFlashcardIndex >= flashcards.length) {
+    currentFlashcardIndex = Math.max(0, flashcards.length - 1);
+  }
+
+  flashcardIsFlipped = false;
+
+  updateFlashcards();
+}
+
+// =====================================
+// FLASHCARDS - BUTTON EVENTS
+// =====================================
+
+document.getElementById('flashcardDisplay').addEventListener(
+  'click',
+  flipFlashcard
+);
+
+document.getElementById('flipFlashcard').addEventListener(
+  'click',
+  flipFlashcard
+);
+
+document.getElementById('previousFlashcard').addEventListener(
+  'click',
+  previousFlashcard
+);
+
+document.getElementById('nextFlashcard').addEventListener(
+  'click',
+  nextFlashcard
+);
+
+// Keyboard support for the flashcard
+document.getElementById('flashcardDisplay').addEventListener(
+  'keydown',
+  function(event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      flipFlashcard();
+    }
+  }
+);
 
 // =====================================
 // EXAMS - ADD
@@ -1158,4 +1486,5 @@ updateSubjects();
 updateHomework();
 updateExams();
 updateNotes();
+updateFlashcards();
 updateTodayDate();
