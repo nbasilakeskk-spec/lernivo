@@ -21,6 +21,7 @@
       <a href="#dashboard" class="nav-link active">Dashboard</a>
       <a href="#homework" class="nav-link">Homework</a>
       <a href="#notes" class="nav-link">Notes</a>
+      <a href="#flashcards" class="nav-link">Flashcards</a>
       <a href="#exams" class="nav-link">Exams</a>
       <a href="#subjects" class="nav-link">Subjects</a>
       <a href="#calendar" class="nav-link">Calendar</a>
@@ -123,6 +124,14 @@
               </div>
             </a>
 
+            <a href="#flashcards" class="quick-action">
+              <span>▤</span>
+              <div>
+                <strong>Create flashcards</strong>
+                <small>Practise and remember information</small>
+              </div>
+            </a>
+
             <a href="#subjects" class="quick-action">
               <span>▦</span>
               <div>
@@ -221,6 +230,93 @@
       </div>
 
       <div id="notesList"></div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="dashboard-panel" id="flashcards">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">ACTIVE LEARNING</p>
+          <h2>My Flashcards</h2>
+          <p>Create questions and test what you remember.</p>
+        </div>
+      </div>
+
+      <div class="form-card flashcard-form" id="flashcardForm">
+        <input
+          id="flashcardQuestion"
+          type="text"
+          placeholder="Question or term"
+          maxlength="250"
+        >
+
+        <select id="flashcardSubject">
+          <option value="">Select a subject</option>
+        </select>
+
+        <textarea
+          id="flashcardAnswer"
+          rows="4"
+          placeholder="Answer or explanation..."
+          maxlength="2000"
+        ></textarea>
+
+        <button type="button" onclick="addFlashcard()">
+          + Create Flashcard
+        </button>
+      </div>
+
+      <div class="section-heading assignments-heading">
+        <div>
+          <p class="section-label">STUDY MODE</p>
+          <h2>Review Your Cards</h2>
+        </div>
+      </div>
+
+      <div class="flashcard-study-area">
+        <button
+          type="button"
+          id="flashcardDisplay"
+          class="flashcard-display"
+          aria-label="Flashcard. Click to reveal the answer."
+          aria-pressed="false"
+        >
+          <span class="flashcard-small-label" id="flashcardSideLabel">
+            QUESTION
+          </span>
+          <span id="flashcardFace" class="flashcard-face">
+            Your flashcards will appear here.
+          </span>
+          <span class="flashcard-hint" id="flashcardInstruction">
+            Create a card to start studying.
+          </span>
+        </button>
+
+        <div class="flashcard-controls">
+          <button type="button" id="previousFlashcard">
+            ← Previous
+          </button>
+
+          <span id="flashcardPosition">0 / 0</span>
+
+          <button type="button" id="flipFlashcard">
+            Reveal Answer
+          </button>
+
+          <button type="button" id="nextFlashcard">
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <div class="section-heading assignments-heading">
+        <div>
+          <p class="section-label">YOUR COLLECTION</p>
+          <h2>Saved Flashcards</h2>
+        </div>
+      </div>
+
+      <div id="flashcardsList"></div>
     </section>
 
     <!-- EXAMS -->
