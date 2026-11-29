@@ -1,11 +1,15 @@
 
 // =====================================
-// Zyleniq - COMPLETE JAVASCRIPT
+// ZYLENIQ - COMPLETE JAVASCRIPT
 // =====================================
 
+// =====================================
 // DATA
+// =====================================
+
 let homework = JSON.parse(localStorage.getItem('homework')) || [];
 let exams = JSON.parse(localStorage.getItem('exams')) || [];
+let notes = JSON.parse(localStorage.getItem('notes')) || [];
 
 const defaultSubjects = [
   'Mathematics', 'English', 'Greek', 'History', 'Physics',
@@ -31,12 +35,19 @@ exams.forEach(item => {
   if (!item.priority) item.priority = 'Medium';
 });
 
+// Give older notes IDs and dates if needed
+notes.forEach(note => {
+  if (!note.id) note.id = Date.now() + Math.random();
+  if (!note.createdAt) note.createdAt = new Date().toISOString();
+});
+
 let calendarDate = new Date();
 calendarDate.setHours(0, 0, 0, 0);
 calendarDate.setDate(1);
 
 let calendarMode = 'month';
 let selectedDate = getDateString(new Date());
+let editingNoteId = null;
 
 // =====================================
 // DATE HELPERS
@@ -110,7 +121,7 @@ function addSubject() {
 }
 
 function deleteSubject(name) {
-  if (!confirm('Delete this subject? Existing assignments and exams will remain.')) {
+  if (!confirm('Delete this subject? Existing assignments, exams and notes will remain.')) {
     return;
   }
 
@@ -167,6 +178,8 @@ function updateSubjects() {
   });
 
   document.getElementById('subjectCount').textContent = subjects.length;
+
+  populateNoteSubjectDropdown();
 }
 
 // =====================================
@@ -182,6 +195,11 @@ function addHomework() {
 
   if (!task || !date || !subject) {
     alert('Please complete the assignment name, subject and date.');
+    return;
+  }
+
+  if (!isValidDate(date)) {
+    alert('Please enter a valid date.');
     return;
   }
 
@@ -228,7 +246,6 @@ function openEditModal(type, item) {
 
   if (index === -1) return;
 
-  // Make sure the subject dropdown is up to date
   updateSubjects();
 
   document.getElementById('editId').value = index;
@@ -324,7 +341,6 @@ document.getElementById('editForm').addEventListener('submit', function(event) {
   closeEditModal();
 });
 
-// Close the window if the user clicks the dark background
 document.getElementById('editModal').addEventListener('click', function(event) {
   if (event.target === this) {
     closeEditModal();
@@ -465,6 +481,191 @@ function updateHomework() {
 }
 
 // =====================================
+// NOTES - SUBJECT DROPDOWN
+// =====================================
+
+function populateNoteSubjectDropdown() {
+  const dropdown = document.getElementById('noteSubjectInput');
+
+  if (!dropdown) return;
+
+  const previousValue = dropdown.value;
+
+  dropdown.innerHTML = '';
+
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = 'Select a subject';
+  dropdown.appendChild(placeholder);
+
+  subjects.forEach(subject => {
+    const option = document.createElement('option');
+    option.value = subject;
+    option.textContent = subject;
+    dropdown.appendChild(option);
+  });
+
+  if (subjects.includes(previousValue)) {
+    dropdown.value = previousValue;
+  }
+}
+
+// =====================================
+// NOTES - ADD / SAVE / EDIT
+// =====================================
+
+function addNote() {
+  const title = document.getElementById('noteTitleInput').value.trim();
+  const subject = document.getElementById('noteSubjectInput').value;
+  const content = document.getElementById('noteContentInput').value.trim();
+
+  if (!title || !subject || !content) {
+    alert('Please complete the note title, subject and content.');
+    return;
+  }
+
+  if (!subjects.includes(subject)) {
+    alert('Please select an existing subject.');
+    return;
+  }
+
+  if (editingNoteId !== null) {
+    const note = notes.find(item => item.id === editingNoteId);
+
+    if (note) {
+      note.title = title;
+      note.subject = subject;
+      note.content = content;
+      note.updatedAt = new Date().toISOString();
+    }
+
+    editingNoteId = null;
+  } else {
+    notes.push({
+      id: Date.now() + Math.random(),
+      title,
+      subject,
+      content,
+      createdAt: new Date().toISOString()
+    });
+  }
+
+  clearNoteForm();
+  updateNotes();
+}
+
+function clearNoteForm() {
+  document.getElementById('noteTitleInput').value = '';
+  document.getElementById('noteSubjectInput').value = '';
+  document.getElementById('noteContentInput').value = '';
+
+  const button = document.querySelector('.notes-form button');
+
+  if (button) {
+    button.textContent = '+ Save Note';
+  }
+
+  editingNoteId = null;
+}
+
+// =====================================
+// NOTES - DISPLAY
+// =====================================
+
+function updateNotes() {
+  localStorage.setItem('notes', JSON.stringify(notes));
+
+  const list = document.getElementById('notesList');
+
+  if (!list) return;
+
+  list.innerHTML = '';
+
+  if (notes.length === 0) {
+    list.textContent = 'No notes yet. Create your first note above!';
+    return;
+  }
+
+  const sortedNotes = [...notes].sort((a, b) =>
+    new Date(b.updatedAt || b.createdAt || 0) -
+    new Date(a.updatedAt || a.createdAt || 0)
+  );
+
+  sortedNotes.forEach(note => {
+    const card = document.createElement('div');
+    card.className = 'content-card note-card';
+
+    const title = document.createElement('h3');
+    title.textContent = note.title;
+
+    const subject = document.createElement('p');
+    subject.textContent = note.subject;
+
+    const content = document.createElement('p');
+    content.textContent = note.content;
+    content.style.whiteSpace = 'pre-wrap';
+
+    const editButton = document.createElement('button');
+    editButton.textContent = 'Edit';
+    editButton.className = 'edit-button';
+    editButton.onclick = () => editNote(note.id);
+
+    const deleteButton = document.createElement('button');
+    deleteButton.textContent = 'Delete';
+    deleteButton.className = 'delete-button';
+    deleteButton.onclick = () => deleteNote(note.id);
+
+    card.append(title, subject, content, editButton, deleteButton);
+    list.appendChild(card);
+  });
+}
+
+// =====================================
+// NOTES - EDIT
+// =====================================
+
+function editNote(id) {
+  const note = notes.find(item => item.id === id);
+
+  if (!note) return;
+
+  document.getElementById('noteTitleInput').value = note.title;
+  document.getElementById('noteSubjectInput').value = note.subject;
+  document.getElementById('noteContentInput').value = note.content;
+
+  editingNoteId = id;
+
+  const button = document.querySelector('.notes-form button');
+
+  if (button) {
+    button.textContent = 'Save Changes';
+  }
+
+  document.getElementById('noteTitleInput').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+// =====================================
+// NOTES - DELETE
+// =====================================
+
+function deleteNote(id) {
+  if (!confirm('Are you sure you want to delete this note?')) {
+    return;
+  }
+
+  notes = notes.filter(note => note.id !== id);
+
+  if (editingNoteId === id) {
+    clearNoteForm();
+  }
+
+  updateNotes();
+}
+
+// =====================================
 // EXAMS - ADD
 // =====================================
 
@@ -476,6 +677,11 @@ function addExam() {
 
   if (!name || !subject || !date) {
     alert('Please complete the exam name, subject and date.');
+    return;
+  }
+
+  if (!isValidDate(date)) {
+    alert('Please enter a valid date.');
     return;
   }
 
@@ -951,4 +1157,5 @@ document.querySelectorAll('.nav-link').forEach(link => {
 updateSubjects();
 updateHomework();
 updateExams();
+updateNotes();
 updateTodayDate();
