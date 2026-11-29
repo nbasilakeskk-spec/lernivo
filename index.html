@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zyleniq - Your Student Space</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -21,6 +20,7 @@
     <nav>
       <a href="#dashboard" class="nav-link active">Dashboard</a>
       <a href="#homework" class="nav-link">Homework</a>
+      <a href="#notes" class="nav-link">Notes</a>
       <a href="#exams" class="nav-link">Exams</a>
       <a href="#subjects" class="nav-link">Subjects</a>
       <a href="#calendar" class="nav-link">Calendar</a>
@@ -44,7 +44,7 @@
     <!-- DASHBOARD -->
     <section class="dashboard-panel" id="dashboard">
       <div class="welcome-card">
-        <p class="section-label">WELCOME TO Zyleniq</p>
+        <p class="section-label">WELCOME TO ZYLENIQ</p>
         <h1>Take control of your schoolwork.</h1>
         <p>
           Organise your assignments, track deadlines and make every study
@@ -115,6 +115,14 @@
               </div>
             </a>
 
+            <a href="#notes" class="quick-action">
+              <span>✎</span>
+              <div>
+                <strong>Create a note</strong>
+                <small>Write down important information</small>
+              </div>
+            </a>
+
             <a href="#subjects" class="quick-action">
               <span>▦</span>
               <div>
@@ -137,9 +145,9 @@
       </div>
 
       <div class="form-card">
-        <input id="taskInput" placeholder="Assignment name" />
+        <input id="taskInput" placeholder="Assignment name">
         <select id="subjectInput"></select>
-        <input id="dateInput" type="date" />
+        <input id="dateInput" type="date">
 
         <select id="priorityInput">
           <option value="Low">Low priority</option>
@@ -147,11 +155,8 @@
           <option value="High">High priority</option>
         </select>
 
-        <textarea
-          id="descriptionInput"
-          placeholder="Assignment description (optional)"
-          rows="2"
-        ></textarea>
+        <textarea id="descriptionInput"
+          placeholder="Assignment description (optional)" rows="2"></textarea>
 
         <button onclick="addHomework()">+ Add Homework</button>
       </div>
@@ -164,12 +169,8 @@
       </div>
 
       <div class="homework-controls">
-        <input
-          id="homeworkSearch"
-          type="search"
-          placeholder="Search assignments..."
-          oninput="updateHomework()"
-        />
+        <input id="homeworkSearch" type="search"
+          placeholder="Search assignments..." oninput="updateHomework()">
 
         <select id="statusFilter" onchange="updateHomework()">
           <option value="All">All assignments</option>
@@ -188,6 +189,40 @@
       <div id="homeworkList"></div>
     </section>
 
+    <!-- NOTES -->
+    <section class="dashboard-panel" id="notes">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">YOUR KNOWLEDGE SPACE</p>
+          <h2>My Notes</h2>
+          <p>Keep important information organised in one place.</p>
+        </div>
+      </div>
+
+      <div class="form-card notes-form">
+        <input id="noteTitleInput" type="text"
+          placeholder="Note title">
+
+        <select id="noteSubjectInput">
+          <option value="">Select a subject</option>
+        </select>
+
+        <textarea id="noteContentInput" rows="8"
+          placeholder="Start writing your notes here..."></textarea>
+
+        <button type="button" onclick="addNote()">+ Save Note</button>
+      </div>
+
+      <div class="section-heading assignments-heading">
+        <div>
+          <p class="section-label">YOUR COLLECTION</p>
+          <h2>Saved Notes</h2>
+        </div>
+      </div>
+
+      <div id="notesList"></div>
+    </section>
+
     <!-- EXAMS -->
     <section class="dashboard-panel" id="exams">
       <div class="section-heading">
@@ -198,9 +233,9 @@
       </div>
 
       <div class="form-card exam-form">
-        <input id="examNameInput" placeholder="Exam name" />
+        <input id="examNameInput" placeholder="Exam name">
         <select id="examSubjectInput"></select>
-        <input id="examDateInput" type="date" />
+        <input id="examDateInput" type="date">
 
         <select id="examPriorityInput">
           <option value="Low">Low priority</option>
@@ -231,7 +266,7 @@
       </div>
 
       <div class="form-card subject-form">
-        <input id="newSubjectInput" placeholder="New subject name" />
+        <input id="newSubjectInput" placeholder="New subject name">
         <button onclick="addSubject()">+ Add Subject</button>
       </div>
 
@@ -308,6 +343,5 @@
   </div>
 </div>
 
-<script src="script.js"></script>
 </body>
 </html>
