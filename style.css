@@ -1,0 +1,716 @@
+
+/* =====================================
+   LERNIVO - COMPLETE DESIGN
+   Clean, modern light dashboard
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #6258e8;
+  --primary-dark: #5046cf;
+  --primary-light: #eeedff;
+  --background: #f6f7fb;
+  --surface: #ffffff;
+  --text: #202238;
+  --muted: #85889c;
+  --border: #e9eaf1;
+  --green: #20a879;
+  --red: #e45b69;
+  --orange: #e99b40;
+  --shadow: 0 5px 22px rgba(32, 34, 56, 0.045);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 25px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* MAIN LAYOUT */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  min-width: 245px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+}
+
+.brand {
+  padding: 0 12px;
+  margin-bottom: 48px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.brand h1 span {
+  color: var(--primary);
+}
+
+.brand p,
+.section-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.brand p {
+  margin-top: 5px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #777b91;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 18px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-footer p {
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.sidebar-footer small {
+  color: var(--muted);
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  max-width: 1600px;
+  padding: 34px 42px 60px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+
+.topbar h2 {
+  margin: 5px 0 0;
+  font-size: 27px;
+  letter-spacing: -0.8px;
+}
+
+#todayDate {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.dashboard-panel {
+  margin-bottom: 60px;
+  scroll-margin-top: 25px;
+}
+
+.section-label {
+  margin: 0 0 9px;
+}
+
+/* WELCOME CARD */
+
+.welcome-card {
+  background: linear-gradient(120deg, #6258e8, #8176f5);
+  color: white;
+  padding: 38px 42px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 30px rgba(98, 88, 232, 0.16);
+}
+
+.welcome-card .section-label {
+  color: rgba(255,255,255,0.75);
+}
+
+.welcome-card h1 {
+  font-size: clamp(25px, 3vw, 36px);
+  letter-spacing: -1.2px;
+  margin: 12px 0;
+}
+
+.welcome-card > p:last-child {
+  color: rgba(255,255,255,0.85);
+  max-width: 570px;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--surface);
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 13px;
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.content-card,
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.content-card h2 {
+  margin: 5px 0 20px;
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+
+.content-card h3 {
+  margin-top: 8px;
+}
+
+.quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.quick-action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: #f8f8fc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  transition: 0.2s;
+}
+
+.quick-action:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.quick-action > span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 9px;
+  font-size: 21px;
+}
+
+.quick-action strong,
+.quick-action small {
+  display: block;
+}
+
+.quick-action strong {
+  font-size: 13px;
+}
+
+.quick-action small {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0 20px;
+}
+
+.section-heading h2 {
+  margin: 5px 0 0;
+  font-size: 25px;
+  letter-spacing: -0.7px;
+}
+
+.assignments-heading {
+  margin-top: 38px;
+}
+
+/* FORMS */
+
+.form-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea,
+.homework-controls input,
+.homework-controls select,
+.modal input,
+.modal select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fbfbfd;
+  color: var(--text);
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-card textarea {
+  grid-column: 1 / -1;
+  resize: vertical;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus,
+.homework-controls input:focus,
+.homework-controls select:focus,
+.modal input:focus,
+.modal select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(98, 88, 232, 0.09);
+}
+
+.form-card button,
+.modal-actions button {
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  padding: 13px 18px;
+  font-weight: 700;
+}
+
+.form-card button:hover,
+.modal-actions button:hover {
+  background: var(--primary-dark);
+}
+
+.form-card > button {
+  justify-self: start;
+}
+
+.exam-form,
+.subject-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.subject-form input {
+  grid-column: 1;
+}
+
+/* HOMEWORK FILTERS */
+
+.homework-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* GENERATED ITEMS */
+
+#homeworkList,
+#examList,
+#subjectList,
+#upcomingList,
+#dueTodayList,
+#upcomingExamsList,
+#selectedDateTasks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#homeworkList > *,
+#examList > *,
+#subjectList > *,
+#upcomingList > *,
+#dueTodayList > *,
+#upcomingExamsList > *,
+#selectedDateTasks > * {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+#subjectList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#subjectList > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#homeworkList button,
+#examList button,
+#subjectList button,
+#selectedDateTasks button {
+  border: none;
+  border-radius: 7px;
+  padding: 8px 11px;
+  margin: 4px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+#homeworkList button:hover,
+#examList button:hover,
+#subjectList button:hover,
+#selectedDateTasks button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* CALENDAR */
+
+.calendar-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.calendar-navigation,
+.calendar-modes {
+  display: flex;
+  gap: 8px;
+}
+
+.calendar-toolbar button {
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.calendar-toolbar button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+#calendarTitle {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.calendar-grid > * {
+  min-height: 75px;
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.selected-date-card {
+  margin-top: 25px;
+}
+
+/* EDIT MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(24, 25, 45, 0.48);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 20px 70px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.modal-header button {
+  border: none;
+  background: #f1f1f6;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 21px;
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.modal label {
+  font-weight: 700;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.modal-actions button:first-child {
+  background: #f0f0f5;
+  color: var(--text);
+}
+
+.modal-actions button:first-child:hover {
+  background: #e5e5ee;
+}
+
+/* EMPTY STATES */
+
+.empty-state {
+  color: var(--muted);
+  text-align: center;
+  padding: 22px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 750px) {
+  .app-layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 17px;
+  }
+
+  .brand {
+    margin-bottom: 17px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    padding: 10px 12px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 22px 16px 45px;
+  }
+
+  .topbar h2 {
+    font-size: 23px;
+  }
+
+  .welcome-card {
+    padding: 27px 23px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card,
+  .exam-form,
+  .subject-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card textarea,
+  .subject-form input {
+    grid-column: auto;
+  }
+
+  .homework-controls {
+    grid-template-columns: 1fr;
+  }
+
+  #subjectList {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-grid > * {
+    min-height: 55px;
+    padding: 5px;
+    font-size: 11px;
+  }
+
+  .calendar-toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-card h1 {
+    font-size: 25px;
+  }
+}
