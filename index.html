@@ -1,0 +1,297 @@
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Lernivo<span>.</span></h1>
+      <p>YOUR STUDENT SPACE</p>
+    </div>
+
+    <nav>
+      <a href="#dashboard" class="nav-link active">Dashboard</a>
+      <a href="#homework" class="nav-link">Homework</a>
+      <a href="#exams" class="nav-link">Exams</a>
+      <a href="#subjects" class="nav-link">Subjects</a>
+      <a href="#calendar" class="nav-link">Calendar</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>Stay organised.</p>
+      <small>Make every day count.</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="section-label">YOUR PERSONAL WORKSPACE</p>
+        <h2>Dashboard</h2>
+      </div>
+      <div id="todayDate"></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-panel" id="dashboard">
+      <div class="welcome-card">
+        <p class="section-label">WELCOME TO LERNIVO</p>
+        <h1>Take control of your schoolwork.</h1>
+        <p>
+          Organise your assignments, track deadlines and make every study
+          session count.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p>Pending assignments</p>
+          <h2 id="pendingCount">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Completed assignments</p>
+          <h2 id="completedCount">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Total subjects</p>
+          <h2 id="subjectCount">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Due today</p>
+          <h2 id="dueTodayCount">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Overdue assignments</p>
+          <h2 id="overdueCount">0</h2>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="content-card">
+          <p class="section-label">YOUR WORKLOAD</p>
+          <h2>Upcoming Deadlines</h2>
+          <div id="upcomingList"></div>
+        </div>
+
+        <div class="content-card">
+          <p class="section-label">TODAY'S PRIORITIES</p>
+          <h2>Due Today</h2>
+          <div id="dueTodayList"></div>
+        </div>
+
+        <div class="content-card">
+          <p class="section-label">PREPARE AHEAD</p>
+          <h2>Upcoming Exams</h2>
+          <div id="upcomingExamsList"></div>
+        </div>
+
+        <div class="content-card">
+          <p class="section-label">QUICK ACTIONS</p>
+          <h2>What would you like to do?</h2>
+
+          <div class="quick-actions">
+            <a href="#homework" class="quick-action">
+              <span>＋</span>
+              <div>
+                <strong>Add homework</strong>
+                <small>Create a new assignment</small>
+              </div>
+            </a>
+
+            <a href="#exams" class="quick-action">
+              <span>▤</span>
+              <div>
+                <strong>Add an exam</strong>
+                <small>Plan your next examination</small>
+              </div>
+            </a>
+
+            <a href="#subjects" class="quick-action">
+              <span>▦</span>
+              <div>
+                <strong>Manage subjects</strong>
+                <small>Organise your school subjects</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOMEWORK -->
+    <section class="dashboard-panel" id="homework">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">STAY ON TRACK</p>
+          <h2>Add Homework</h2>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <input id="taskInput" placeholder="Assignment name" />
+        <select id="subjectInput"></select>
+        <input id="dateInput" type="date" />
+
+        <select id="priorityInput">
+          <option value="Low">Low priority</option>
+          <option value="Medium" selected>Medium priority</option>
+          <option value="High">High priority</option>
+        </select>
+
+        <textarea
+          id="descriptionInput"
+          placeholder="Assignment description (optional)"
+          rows="2"
+        ></textarea>
+
+        <button onclick="addHomework()">+ Add Homework</button>
+      </div>
+
+      <div class="section-heading assignments-heading">
+        <div>
+          <p class="section-label">YOUR SCHOOLWORK</p>
+          <h2>My Assignments</h2>
+        </div>
+      </div>
+
+      <div class="homework-controls">
+        <input
+          id="homeworkSearch"
+          type="search"
+          placeholder="Search assignments..."
+          oninput="updateHomework()"
+        />
+
+        <select id="statusFilter" onchange="updateHomework()">
+          <option value="All">All assignments</option>
+          <option value="Pending">Pending</option>
+          <option value="Completed">Completed</option>
+        </select>
+
+        <select id="priorityFilter" onchange="updateHomework()">
+          <option value="All">All priorities</option>
+          <option value="High">High priority</option>
+          <option value="Medium">Medium priority</option>
+          <option value="Low">Low priority</option>
+        </select>
+      </div>
+
+      <div id="homeworkList"></div>
+    </section>
+
+    <!-- EXAMS -->
+    <section class="dashboard-panel" id="exams">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">GET PREPARED</p>
+          <h2>My Exams</h2>
+        </div>
+      </div>
+
+      <div class="form-card exam-form">
+        <input id="examNameInput" placeholder="Exam name" />
+        <select id="examSubjectInput"></select>
+        <input id="examDateInput" type="date" />
+
+        <select id="examPriorityInput">
+          <option value="Low">Low priority</option>
+          <option value="Medium" selected>Medium priority</option>
+          <option value="High">High priority</option>
+        </select>
+
+        <button onclick="addExam()">+ Add Exam</button>
+      </div>
+
+      <div class="section-heading assignments-heading">
+        <div>
+          <p class="section-label">YOUR EXAM SCHEDULE</p>
+          <h2>Upcoming Examinations</h2>
+        </div>
+      </div>
+
+      <div id="examList"></div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="dashboard-panel" id="subjects">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">YOUR STUDIES</p>
+          <h2>My Subjects</h2>
+        </div>
+      </div>
+
+      <div class="form-card subject-form">
+        <input id="newSubjectInput" placeholder="New subject name" />
+        <button onclick="addSubject()">+ Add Subject</button>
+      </div>
+
+      <div id="subjectList"></div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="dashboard-panel" id="calendar">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">PLAN AHEAD</p>
+          <h2>Calendar</h2>
+        </div>
+      </div>
+
+      <div class="calendar-toolbar">
+        <div class="calendar-navigation">
+          <button onclick="moveCalendar(-1)">←</button>
+          <button onclick="goToToday()">Today</button>
+          <button onclick="moveCalendar(1)">→</button>
+        </div>
+
+        <div class="calendar-modes">
+          <button onclick="setCalendarMode('month')">Month</button>
+          <button onclick="setCalendarMode('week')">Week</button>
+        </div>
+      </div>
+
+      <h3 id="calendarTitle"></h3>
+      <div class="calendar-grid" id="calendarGrid"></div>
+
+      <div class="content-card selected-date-card">
+        <p class="section-label">SELECTED DATE</p>
+        <h3 id="selectedDateTitle">Select a date</h3>
+        <div id="selectedDateTasks"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Edit item</h2>
+      <button type="button" onclick="closeEditModal()">×</button>
+    </div>
+
+    <form id="editForm">
+      <input type="hidden" id="editId">
+      <input type="hidden" id="editType">
+
+      <label for="editName">Title</label>
+      <input type="text" id="editName" required>
+
+      <label for="editSubject">Subject</label>
+      <select id="editSubject" required></select>
+
+      <label for="editDate">Due date</label>
+      <input type="date" id="editDate" required>
+
+      <label for="editPriority">Priority</label>
+      <select id="editPriority">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <div class="modal-actions">
+        <button type="button" onclick="closeEditModal()">Cancel</button>
+        <button type="submit">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
