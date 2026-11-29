@@ -393,6 +393,89 @@ button {
   grid-column: 1;
 }
 
+/* NOTES */
+
+.notes-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 25px;
+}
+
+.notes-form input,
+.notes-form select {
+  min-width: 0;
+}
+
+.notes-form textarea {
+  grid-column: 1 / -1;
+  min-height: 150px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.notes-form button {
+  grid-column: 1 / -1;
+}
+
+#notesList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.note-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 21px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+  transition: 0.2s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  border-color: #d7d4ff;
+}
+
+.note-card h3 {
+  margin: 0 0 9px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.note-card p {
+  color: #666a80;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 12px 0 17px;
+}
+
+.note-card small {
+  display: inline-block;
+  color: var(--primary);
+  background: var(--primary-light);
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.note-card button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 4px 5px 0 0;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.note-card button:hover {
+  background: var(--primary);
+  color: white;
+}
+
 /* HOMEWORK FILTERS */
 
 .homework-controls {
@@ -673,13 +756,20 @@ button {
 
   .form-card,
   .exam-form,
-  .subject-form {
+  .subject-form,
+  .notes-form {
     grid-template-columns: 1fr;
   }
 
   .form-card textarea,
-  .subject-form input {
+  .subject-form input,
+  .notes-form textarea,
+  .notes-form button {
     grid-column: auto;
+  }
+
+  #notesList {
+    grid-template-columns: 1fr;
   }
 
   .homework-controls {
